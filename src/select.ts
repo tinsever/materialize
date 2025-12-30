@@ -329,11 +329,18 @@ export class FormSelect extends Component<FormSelectOptions> {
       // Prevent dropdown from closing too early
       dropdownOptions.closeOnClick = false;
       this.dropdown = Dropdown.init(this.input, dropdownOptions);
+      
+      // ! Workaround for Label: move label after dropdown UL
+      // The dropdown's _moveDropdownToElement() moves the UL after the input,
+      // which breaks the CSS selector "input + label". We need to move the label
+      // after the UL to maintain the correct DOM order: input -> UL -> label
+      if (this.labelEl) this.dropdownOptions.after(this.labelEl);
+    } else {
+      // If dropdown is disabled, label can stay after input
+      if (this.labelEl) this.input.after(this.labelEl);
     }
     // Add initial selections
     this._setSelectedStates();
-    // move label
-    if (this.labelEl) this.input.after(this.labelEl);
   }
 
   _addOptionToValues(realOption: HTMLOptionElement, virtualOption: HTMLElement) {

@@ -46,6 +46,56 @@ select {
     top: 0;
     z-index: -1;
   }
+
+  // Label styling for select inputs
+  // Uses general sibling selector (~) instead of immediate sibling (+)
+  // because the dropdown UL is positioned between input and label
+  input.select-dropdown {
+    // Label color on focus
+    &:focus:not([readonly]) ~ label {
+      color: var(--md-sys-color-primary);
+    }
+
+    // Label shrink when input has value (not placeholder-shown)
+    // or when placeholder is not the default ' '
+    &:focus:not([readonly]) ~ label,
+    &:not([placeholder=' ']) ~ label,
+    &:not(:placeholder-shown) ~ label {
+      transform: scale(calc(12 / 16));
+      top: 8px;
+    }
+
+    // Disabled label styling
+    &:disabled ~ label,
+    &[readonly="readonly"] ~ label {
+      color: rgba(var(--md_sys_color_on-surface), 0.38);
+    }
+
+    // Invalid label styling
+    &.invalid ~ label,
+    &:focus.invalid ~ label {
+      color: var(--md-sys-color-error);
+    }
+  }
+
+  // Outlined variant label styling
+  &.outlined {
+    input.select-dropdown {
+      &:focus:not([readonly]) ~ label {
+        color: var(--md-sys-color-primary);
+      }
+
+      &:focus:not([readonly]) ~ label,
+      &:not([placeholder=' ']) ~ label,
+      &:not(:placeholder-shown) ~ label {
+        top: -8px;
+        left: 16px;
+        margin-left: -4px;
+        padding: 0 4px;
+        background-color: transparent;
+      }
+    }
+  }
 }
 
 select:disabled {
